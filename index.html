@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Solo Ops Templates — Practical Spreadsheets, Notion Workspaces & Calculators</title>
+  <meta name="description" content="Clean operating spreadsheets, Notion client portals, and free rate calculators built for independent freelancers and solo founders." />
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F1EFEA;
+      --ink: #171B20;
+      --muted: #525B66;
+      --border: #DEDBD2;
+      --accent: #1D4ED8;
+      --accent-dark: #1E40AF;
+      --accent-tint: #EAF0FE;
+      --ok: #15803D;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    body {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.05rem;
+      min-height: 44px;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 10px 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { background: var(--surface-soft); color: var(--ink); outline: none; }
+    .hero { padding: 54px 0 42px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      background: var(--accent-tint);
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.14;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .lead { color: var(--muted); font-size: 1.06rem; margin: 0 0 24px; max-width: 56ch; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      min-width: 44px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 120ms ease, background 140ms ease, border-color 140ms ease;
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .hero-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(23, 27, 32, 0.05);
+    }
+    .sheet-title { font-weight: 700; font-size: 0.95rem; margin: 0 0 14px; }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .mini-table th, .mini-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+    .mini-table th { color: var(--muted); font-weight: 600; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .section { padding: 40px 0; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      margin: 0 0 6px;
+    }
+    .section-head p { margin: 0; color: var(--muted); }
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    .field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--bg);
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-results {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .metric span { color: var(--muted); font-size: 0.9rem; }
+    .metric strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .chip {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-tint);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card h3 { margin: 10px 0 6px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--surface-soft);
+    }
+    .price { font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 36px;
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .calc-card { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .hero { padding: 34px 0 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Solo Ops Templates</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#calculator">Rate Calculator</a>
+        <a href="#catalog">Template Library</a>
+        <a href="#bundles">Founder Packs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Built for Independent Consultants & Solo Builders</span>
+          <h1>Run your one-person business from calm, battle-tested sheets.</h1>
+          <p class="lead">
+            Skip bloated enterprise software. Use ready-to-copy Notion portals, cash-flow spreadsheets,
+            and client onboarding checklists designed to keep projects on schedule and invoices paid on time.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://kennybird3.gumroad.com/l/ai-creator-blueprint" target="_blank" rel="noopener">Creator Automation Pack ($19)</a>
+            <a class="btn btn-secondary" href="#calculator">Free Rate Calculator</a>
+            <a class="btn btn-secondary" href="https://www.youtube.com/@SoloOpsTemplatesHQ" target="_blank" rel="noopener">YouTube Guides</a>
+          </div>
+        </div>
+        <aside class="hero-sheet" aria-label="Sample operating ledger preview">
+          <p class="sheet-title">Monthly Solo Studio Snapshot</p>
+          <svg viewBox="0 0 360 110" width="100%" height="110" role="img" aria-label="Quarterly cash-flow clarity chart">
+            <rect x="0" y="0" width="360" height="110" rx="8" fill="#F8F7F4" />
+            <line x1="20" y1="88" x2="340" y2="88" stroke="#DEDBD2" stroke-width="1" />
+            <rect x="34" y="54" width="38" height="34" rx="4" fill="#93B4F5" />
+            <rect x="98" y="40" width="38" height="48" rx="4" fill="#6390F0" />
+            <rect x="162" y="28" width="38" height="60" rx="4" fill="#3B6FE5" />
+            <rect x="226" y="18" width="38" height="70" rx="4" fill="#1D4ED8" />
+            <rect x="290" y="12" width="38" height="76" rx="4" fill="#15803D" />
+            <text x="53" y="103" text-anchor="middle" font-size="10" fill="#525B66">Jan</text>
+            <text x="117" y="103" text-anchor="middle" font-size="10" fill="#525B66">Feb</text>
+            <text x="181" y="103" text-anchor="middle" font-size="10" fill="#525B66">Mar</text>
+            <text x="245" y="103" text-anchor="middle" font-size="10" fill="#525B66">Apr</text>
+            <text x="309" y="103" text-anchor="middle" font-size="10" fill="#525B66">May</text>
+          </svg>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Operating Module</th><th>Format</th><th>Setup</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cash-Flow & Tax Reserve</td><td>Excel & Sheets</td><td class="num">5 min</td></tr>
+              <tr><td>Client Onboarding Hub</td><td>Notion</td><td class="num">8 min</td></tr>
+              <tr><td>Scope & Invoice Tracker</td><td>CSV & Sheets</td><td class="num">4 min</td></tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+    <section id="calculator" class="section">
+      <div class="section-head">
+        <h2>Freelance Rate & Runway Calculator</h2>
+        <p>Adjust your real monthly expenses and billable hours to calculate your safe minimum hourly and project floors.</p>
+      </div>
+      <div class="calc-card">
+        <div>
+          <div class="field">
+            <label for="expInput">Monthly Living & Business Costs (USD)</label>
+            <input id="expInput" type="number" min="200" max="50000" step="100" value="2800" />
+          </div>
+          <div class="field">
+            <label for="hrsInput">Realistic Billable Hours per Week</label>
+            <input id="hrsInput" type="number" min="5" max="60" step="1" value="22" />
+          </div>
+          <div class="field">
+            <label for="taxInput">Tax & Savings Buffer (%)</label>
+            <input id="taxInput" type="number" min="5" max="60" step="1" value="30" />
+          </div>
+        </div>
+        <div class="calc-results" aria-live="polite">
+          <div class="metric">
+            <span>Target Monthly Gross Revenue</span>
+            <strong id="outGross">$4,000</strong>
+          </div>
+          <div class="metric">
+            <span>Minimum Safe Hourly Rate</span>
+            <strong id="outHourly">$45 / hr</strong>
+          </div>
+          <div class="metric">
+            <span>Standard 20-Hour Sprint Floor</span>
+            <strong id="outProject">$909</strong>
+          </div>
+          <div class="metric">
+            <span>6-Month Calm Runway Target</span>
+            <strong id="outRunway">$16,800</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="section-head">
+        <h2>Template Library</h2>
+        <p>Filter by workflow category. Every pack ships with plain-English instructions and clean formulas.</p>
+      </div>
+      <div class="filter-row" role="tablist" aria-label="Template categories">
+        <button class="chip active" type="button" data-cat="all">All Packs</button>
+        <button class="chip" type="button" data-cat="finance">Finance & Tax</button>
+        <button class="chip" type="button" data-cat="clients">Client Ops</button>
+        <button class="chip" type="button" data-cat="notion">Notion Systems</button>
+      </div>
+      <div class="cards" id="cardGrid">
+        <article class="card" data-cat="finance">
+          <div>
+            <span class="tag">Finance & Tax</span>
+            <h3>Solo Cash-Flow & Quarterly Tax Sheet</h3>
+            <p>Track retainers, one-off invoices, recurring SaaS costs, and automatic tax set-asides in one clean workbook.</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">$15</span>
+            <button class="btn btn-secondary copy-btn" type="button" data-pack="Solo Cash-Flow & Quarterly Tax Sheet">Copy Checklist</button>
+          </div>
+        </article>
+        <article class="card" data-cat="clients">
+          <div>
+            <span class="tag">Client Ops</span>
+            <h3>Zero-Friction Client Onboarding Kit</h3>
+            <p>Intake questionnaire, scope-change log, kickoff agenda, and handover tracker built to eliminate email chaos.</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">$19</span>
+            <button class="btn btn-secondary copy-btn" type="button" data-pack="Zero-Friction Client Onboarding Kit">Copy Checklist</button>
+          </div>
+        </article>
+        <article class="card" data-cat="notion">
+          <div>
+            <span class="tag">Notion Systems</span>
+            <h3>Weekly Focus & Deliverable Board</h3>
+            <p>A single uncluttered workspace linking quarterly goals, active client sprints, and Friday wrap-up reviews.</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">$12</span>
+            <button class="btn btn-secondary copy-btn" type="button" data-pack="Weekly Focus & Deliverable Board">Copy Checklist</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="bundles" class="section">
+      <div class="calc-card">
+        <div>
+          <span class="kicker">Featured Live Digital Kit</span>
+          <h2 style="font-family: Georgia, serif; margin: 4px 0 10px;">Creator & Solo Ops Automation Blueprint</h2>
+          <p style="color: var(--muted); margin: 0;">Our flagship downloadable workflow blueprint, checklists, and repeatable creator SOPs — available now on Gumroad.</p>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:flex-end; gap:14px; flex-wrap:wrap;">
+          <strong class="num" style="font-size:1.6rem;">$19</strong>
+          <a class="btn btn-primary" href="https://kennybird3.gumroad.com/l/ai-creator-blueprint" target="_blank" rel="noopener">Get Starter Blueprint</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Solo Ops Templates — Practical tools for independent founders. All calculations run privately in your browser.
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const expIn = document.getElementById('expInput');
+    const hrsIn = document.getElementById('hrsInput');
+    const taxIn = document.getElementById('taxInput');
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+    function recalc() {
+      const exp = Math.max(0, Number(expIn.value) || 0);
+      const hrs = Math.max(1, Number(hrsIn.value) || 1);
+      const tax = Math.min(80, Math.max(0, Number(taxIn.value) || 0)) / 100;
+      const gross = exp / Math.max(0.15, 1 - tax);
+      const hourly = gross / (hrs * 4);
+      document.getElementById('outGross').textContent = fmt(gross);
+      document.getElementById('outHourly').textContent = fmt(hourly) + ' / hr';
+      document.getElementById('outProject').textContent = fmt(hourly * 20);
+      document.getElementById('outRunway').textContent = fmt(exp * 6);
+    }
+    [expIn, hrsIn, taxIn].forEach((el) => el.addEventListener('input', recalc));
+    recalc();
+
+    document.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('#cardGrid .card').forEach((card) => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.pack;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(name + ' — Solo Ops Templates').catch(() => {});
+        }
+        showToast('Saved "' + name + '" to clipboard');
+      });
+    });
+  </script>
+</body>
+</html>
